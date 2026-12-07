@@ -1,0 +1,3 @@
+<div class="document">
+<p>If any required sensor input is unavailable during a reporting cycle, the system shall mark that cycle's driver-state record invalid and set an identifiable sensor-health status.</p>
+</div>

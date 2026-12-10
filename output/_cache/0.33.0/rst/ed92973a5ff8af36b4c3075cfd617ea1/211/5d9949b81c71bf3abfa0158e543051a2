@@ -1,0 +1,3 @@
+<div class="document">
+<p>Before integration testing begins, the system team shall provide an interface control document defining every driver-state signal, its data type, units, allowed values, update timing, and invalid-data semantics.</p>
+</div>

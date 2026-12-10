@@ -1,0 +1,3 @@
+<div class="document">
+<p>When the infrared sensing path is occluded or the sensor reports an unhealthy condition, the system shall mark the driver-state record invalid and provide the corresponding diagnostic status.</p>
+</div>

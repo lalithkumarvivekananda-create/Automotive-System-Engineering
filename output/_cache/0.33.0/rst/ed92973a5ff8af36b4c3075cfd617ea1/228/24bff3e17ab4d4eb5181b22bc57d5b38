@@ -1,0 +1,3 @@
+<div class="document">
+<p>Each driver-state record shall include visual-fatigue state, driver cognitive state, eyes-closed duration in milliseconds, eye-visibility status, sensor-health status, calibration status, validity status, and a sample timestamp.</p>
+</div>

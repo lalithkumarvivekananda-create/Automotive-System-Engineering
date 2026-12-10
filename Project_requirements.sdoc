@@ -1,0 +1,135 @@
+[DOCUMENT]
+TITLE: Driver State Monitoring - Stakeholder Requirements
+VERSION: 0.1
+DATE: 2026-12-07
+
+[[SECTION]]
+TITLE: R&D
+
+[REQUIREMENT]
+UID: DSD-RD-001
+TITLE: Periodic driver-state output
+STATEMENT: While monitoring is enabled, the system shall publish one driver-state record every 50 ms.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-RD-002
+TITLE: Driver-state record content
+STATEMENT: Each driver-state record shall include visual-fatigue state, driver cognitive state, eyes-closed duration in milliseconds, eye-visibility status, sensor-health status, calibration status, validity status, and a sample timestamp.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-RD-003
+TITLE: Invalid state on occlusion or sensor fault
+STATEMENT: When the infrared sensing path is occluded or the sensor reports an unhealthy condition, the system shall mark the driver-state record invalid and provide the corresponding diagnostic status.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Integration Team
+
+[REQUIREMENT]
+UID: DSD-INT-001
+TITLE: Interface control document
+STATEMENT: Before integration testing begins, the system team shall provide an interface control document defining every driver-state signal, its data type, units, allowed values, update timing, and invalid-data semantics.
+COMMENT: Verification method: Inspection.
+
+[REQUIREMENT]
+UID: DSD-INT-002
+TITLE: Handling unavailable sensor input
+STATEMENT: If any required sensor input is unavailable during a reporting cycle, the system shall mark that cycle's driver-state record invalid and set an identifiable sensor-health status.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Financial Team
+
+[REQUIREMENT]
+UID: DSD-FIN-001
+TITLE: Approved cost baseline
+STATEMENT: Before design freeze, the program shall approve a per-vehicle target cost and lifecycle-cost model covering sensing hardware, compute, integration, manufacturing, calibration, warranty, and service.
+COMMENT: Verification method: Inspection.
+
+[REQUIREMENT]
+UID: DSD-FIN-002
+TITLE: Cost reporting at design gates
+STATEMENT: At each design gate, the program shall provide a bill-of-materials-based cost forecast and lifecycle-cost forecast, compare each forecast with its approved target, and document any variance and proposed corrective action.
+COMMENT: Verification method: Inspection.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Suppliers
+
+[REQUIREMENT]
+UID: DSD-SUP-001
+TITLE: Supplier interface and operating documentation
+STATEMENT: Before component approval, each supplier shall provide interface specifications, operating limits, calibration instructions, and definitions for all health and fault indications supplied by its component.
+COMMENT: Verification method: Inspection.
+
+[REQUIREMENT]
+UID: DSD-SUP-002
+TITLE: Sensor health and occlusion evidence
+STATEMENT: The infrared-sensor supplier shall provide test evidence that the component reports sensor-health status and detects infrared-path occlusion within the agreed operating envelope.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Manufacturer
+
+[REQUIREMENT]
+UID: DSD-MFG-001
+TITLE: End-of-line functional test
+STATEMENT: The manufacturer shall perform and record an end-of-line test on each system that verifies sensor communication, calibration status, and production of a valid driver-state record.
+COMMENT: Verification method: Inspection.
+
+[REQUIREMENT]
+UID: DSD-MFG-002
+TITLE: Production configuration traceability
+STATEMENT: For each manufactured system, the manufacturer shall record the unit serial number and the hardware, software, and calibration-data versions installed.
+COMMENT: Verification method: Inspection.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Regulatory Body
+
+[REQUIREMENT]
+UID: DSD-REG-001
+TITLE: Privacy of driver imagery
+STATEMENT: During normal production operation, the system shall not persist raw driver-camera images or transmit them outside the driver-state monitoring system.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-REG-002
+TITLE: Market compliance evidence
+STATEMENT: Before release in each target market, the program shall maintain a compliance assessment identifying applicable vehicle-safety and data-protection requirements and the evidence demonstrating compliance.
+COMMENT: Verification method: Inspection.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Management
+
+[REQUIREMENT]
+UID: DSD-MGT-001
+TITLE: Approved detection acceptance limits
+STATEMENT: Before the system verification baseline is approved, management shall approve measurable acceptance limits for fatigue-detection performance, false-alert rate, output latency, operating conditions, and availability.
+COMMENT: Verification method: Inspection.
+
+[REQUIREMENT]
+UID: DSD-MGT-002
+TITLE: Requirement identification and verification method
+STATEMENT: Each baselined requirement shall have a unique identifier, be grouped under its accountable stakeholder section, and state its verification method in its comment field.
+COMMENT: Verification method: Inspection.
+
+[REQUIREMENT]
+UID: DSD-MGT-003
+TITLE: Release requirement review
+STATEMENT: Before each release approval, management shall review the verification status of every baselined requirement and its open deviations; release shall not be approved while any regulatory requirement is unverified or any deviation is unapproved.
+COMMENT: Verification method: Inspection.
+
+[[/SECTION]]

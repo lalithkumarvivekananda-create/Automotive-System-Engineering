@@ -1,5 +1,5 @@
 [DOCUMENT]
-TITLE: Driver State Monitoring - Stakeholder Requirements
+TITLE: Driver State Detection - Stakeholder Requirements
 VERSION: 0.1
 DATE: 2026-12-07
 
@@ -14,14 +14,180 @@ COMMENT: Verification method: Test.
 
 [REQUIREMENT]
 UID: DSD-RD-002
-TITLE: Driver-state record content
-STATEMENT: Each driver-state record shall include visual-fatigue state, driver cognitive state, eyes-closed duration in milliseconds, eye-visibility status, sensor-health status, calibration status, validity status, and a sample timestamp.
+TITLE: Standardized driver-state outputs
+STATEMENT: The vehicle-network interface shall publish exactly four driver-state signals: eye-closure duration in seconds; cognitive state with the values awake, drowsy, unresponsive, or unknown; eye-visibility status with the values tracking or obscured; and sensor-health status with the values okay, lens blocked, or calibration error.
 COMMENT: Verification method: Test.
 
 [REQUIREMENT]
 UID: DSD-RD-003
-TITLE: Invalid state on occlusion or sensor fault
-STATEMENT: When the infrared sensing path is occluded or the sensor reports an unhealthy condition, the system shall mark the driver-state record invalid and provide the corresponding diagnostic status.
+TITLE: Distinguish eye occlusion from camera faults
+STATEMENT: When the camera is healthy but the driver's eyes cannot be seen, the system shall report eye visibility as obscured and shall not report a camera fault solely because the eyes are obscured. When the camera lens is blocked or camera calibration has failed, the system shall report the corresponding sensor-health value as lens blocked or calibration error.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-RD-004
+TITLE: Black-box input interface
+STATEMENT: The system shall receive only the following vehicle or diagnostic inputs: current vehicle speed, steering-wheel activity, pedal activity, and a diagnostic read request.
+COMMENT: Verification method: Inspection.
+
+[REQUIREMENT]
+UID: DSD-RD-005
+TITLE: Eye tracking during normal operation
+STATEMENT: When the vehicle is moving, the camera is healthy, and the driver's eyes are visible, the system shall report eye visibility as tracking and continuously measure eye-closure duration in seconds.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-RD-006
+TITLE: Unresponsive detection while eyes are obscured
+STATEMENT: When the camera is healthy but the driver's eyes are obscured, the system shall report eye visibility as obscured and pause the eye-closure timer. If neither steering-wheel activity nor pedal activity is detected continuously for five seconds while the eyes are obscured, the system shall report cognitive state as unresponsive.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-RD-007
+TITLE: Report camera calibration fault on diagnostic request
+STATEMENT: If the camera is physically out of factory alignment and a diagnostic read is requested, the system shall report sensor-health status as calibration error and cognitive state as unknown.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-RD-008
+TITLE: Classify visual fatigue
+STATEMENT: When the camera is healthy and the driver's eyes are visible, the system shall classify cognitive state as awake or drowsy using the approved visual-fatigue criteria.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Driver
+
+[REQUIREMENT]
+UID: DSD-DRV-001
+TITLE: Detect fatigue and unresponsiveness
+STATEMENT: The system shall provide the driver-state outputs needed to identify visual fatigue and driver unresponsiveness, including when the driver's eyes are obscured, in accordance with the approved detection and false-alarm acceptance limits.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-DRV-002
+TITLE: Avoid false unresponsive classification
+STATEMENT: The system shall not classify the driver as unresponsive solely because the driver's eyes are obscured; the unresponsive classification shall require five continuous seconds without steering-wheel or pedal activity while the eyes are obscured.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: OEM Integrator
+
+[REQUIREMENT]
+UID: DSD-OEM-001
+TITLE: Bounded vehicle-network interface
+STATEMENT: The system shall publish the four standardized driver-state signals defined in DSD-RD-002 every 50 milliseconds while running and shall not transmit raw video frames over the vehicle network.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-OEM-002
+TITLE: Internal image processing
+STATEMENT: The system shall process camera images within the module and shall expose no raw image or video input or output through its vehicle-network interface.
+COMMENT: Verification method: Inspection.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Service Technician
+
+[REQUIREMENT]
+UID: DSD-SVC-001
+TITLE: OBD-II camera diagnostics
+STATEMENT: Upon a diagnostic read request through standard OBD-II tools, the system shall expose camera alignment and hardware-fault status using the defined sensor-health output values.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-SVC-002
+TITLE: Calibration fault diagnostic response
+STATEMENT: If the camera is physically out of factory alignment when a technician requests diagnostics, the system shall report sensor-health status as calibration error and cognitive state as unknown.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Lane Keeping Assist (LKA)
+
+[REQUIREMENT]
+UID: DSD-LKA-001
+TITLE: Driver-state data for lane keeping assist
+STATEMENT: When an approved interface to the Lane Keeping Assist (LKA) function is enabled, the system shall make the four standardized driver-state signals defined in DSD-RD-002 available to LKA at the 50 ms reporting cadence.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-LKA-002
+TITLE: Unknown cognitive state indication to LKA
+STATEMENT: When the system cannot determine the driver's cognitive state, it shall report cognitive state as unknown to LKA within one reporting interval and shall not present an older cognitive state as current.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Battery Thermal Management System (BTMS)
+
+[REQUIREMENT]
+UID: DSD-BTMS-001
+TITLE: Electrical and thermal operating envelope
+STATEMENT: Before vehicle interface approval, the system team shall provide BTMS and vehicle integration stakeholders with the system's nominal and maximum electrical power consumption, operating-temperature limits, and thermal dissipation.
+COMMENT: Verification method: Inspection.
+
+[REQUIREMENT]
+UID: DSD-BTMS-002
+TITLE: Operation outside declared envelope
+STATEMENT: If the system operates outside its declared electrical or thermal limits, it shall report cognitive state as unknown and shall not request BTMS to exceed its approved operating limits.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Power Window Anti-Pinch (PWA)
+
+[REQUIREMENT]
+UID: DSD-PWA-001
+TITLE: Power-window control isolation
+STATEMENT: The system shall not issue commands to power-window actuators or inhibit, delay, or alter the Power Window Anti-Pinch (PWA) function's response.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-PWA-002
+TITLE: Shared-resource coexistence with PWA
+STATEMENT: When integrated with PWA, the system shall not cause PWA to exceed its approved response-time or availability limits.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Regenerative Braking (RB)
+
+[REQUIREMENT]
+UID: DSD-RB-001
+TITLE: Braking control isolation
+STATEMENT: The system shall not issue commands to braking or regenerative-torque controls or alter regenerative-braking availability or brake blending.
+COMMENT: Verification method: Test.
+
+[REQUIREMENT]
+UID: DSD-RB-002
+TITLE: Fault independence from regenerative braking
+STATEMENT: A system fault, unknown cognitive state, or loss of system availability shall not change regenerative-braking commands or inhibit the Regenerative Braking (RB) function.
+COMMENT: Verification method: Test.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Over-the-Air Update Manager (OTA)
+
+[REQUIREMENT]
+UID: DSD-OTA-001
+TITLE: OTA package compatibility information
+STATEMENT: For each system software release, the system team shall provide the OTA Update Manager with the software version, supported hardware configurations, dependencies, calibration compatibility, and rollback constraints.
+COMMENT: Verification method: Inspection.
+
+[REQUIREMENT]
+UID: DSD-OTA-002
+TITLE: Post-update health and validity
+STATEMENT: After an OTA update or rollback, the system shall report cognitive state as unknown until startup self-tests and required calibration checks pass.
 COMMENT: Verification method: Test.
 
 [[/SECTION]]
@@ -32,13 +198,13 @@ TITLE: Integration Team
 [REQUIREMENT]
 UID: DSD-INT-001
 TITLE: Interface control document
-STATEMENT: Before integration testing begins, the system team shall provide an interface control document defining every driver-state signal, its data type, units, allowed values, update timing, and invalid-data semantics.
+STATEMENT: Before integration testing begins, the system team shall provide an interface control document defining the four permitted inputs and four published outputs, their data types, units, allowed values, update timing, and diagnostic semantics.
 COMMENT: Verification method: Inspection.
 
 [REQUIREMENT]
 UID: DSD-INT-002
-TITLE: Handling unavailable sensor input
-STATEMENT: If any required sensor input is unavailable during a reporting cycle, the system shall mark that cycle's driver-state record invalid and set an identifiable sensor-health status.
+TITLE: Handling unavailable input
+STATEMENT: If a required vehicle input is unavailable during a reporting cycle, the system shall report cognitive state as unknown and shall continue publishing the defined output signals at the required cadence while running.
 COMMENT: Verification method: Test.
 
 [[/SECTION]]
@@ -72,7 +238,7 @@ COMMENT: Verification method: Inspection.
 [REQUIREMENT]
 UID: DSD-SUP-002
 TITLE: Sensor health and occlusion evidence
-STATEMENT: The infrared-sensor supplier shall provide test evidence that the component reports sensor-health status and detects infrared-path occlusion within the agreed operating envelope.
+STATEMENT: The camera supplier shall provide test evidence that the component supports detection of lens blockage and calibration faults and that eye occlusion by sunglasses or facial obstruction can be distinguished from a camera fault within the agreed operating envelope.
 COMMENT: Verification method: Test.
 
 [[/SECTION]]
@@ -83,7 +249,7 @@ TITLE: Manufacturer
 [REQUIREMENT]
 UID: DSD-MFG-001
 TITLE: End-of-line functional test
-STATEMENT: The manufacturer shall perform and record an end-of-line test on each system that verifies sensor communication, calibration status, and production of a valid driver-state record.
+STATEMENT: The manufacturer shall perform and record an end-of-line test on each system that verifies sensor communication, calibration status, and production of the four defined driver-state outputs.
 COMMENT: Verification method: Inspection.
 
 [REQUIREMENT]
@@ -100,7 +266,7 @@ TITLE: Regulatory Body
 [REQUIREMENT]
 UID: DSD-REG-001
 TITLE: Privacy of driver imagery
-STATEMENT: During normal production operation, the system shall not persist raw driver-camera images or transmit them outside the driver-state monitoring system.
+STATEMENT: During normal production operation, the system shall process driver-camera images within the module, shall not persist raw images, and shall not transmit raw images or video frames over the vehicle network or outside the module.
 COMMENT: Verification method: Test.
 
 [REQUIREMENT]
@@ -117,7 +283,7 @@ TITLE: Management
 [REQUIREMENT]
 UID: DSD-MGT-001
 TITLE: Approved detection acceptance limits
-STATEMENT: Before the system verification baseline is approved, management shall approve measurable acceptance limits for fatigue-detection performance, false-alert rate, output latency, operating conditions, and availability.
+STATEMENT: Before the system verification baseline is approved, management shall approve measurable acceptance limits for fatigue and unresponsive-detection performance, false-alarm rate, output latency, operating conditions, and availability.
 COMMENT: Verification method: Inspection.
 
 [REQUIREMENT]

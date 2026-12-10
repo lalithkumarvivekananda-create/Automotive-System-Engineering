@@ -3,13 +3,14 @@
 ## Project overview
 
 This repository contains the early system model and stakeholder requirements
-for a Driver State Monitoring (DSM) system. The model explores monitoring
-visual fatigue, reporting driver state, and identifying sensor or calibration
-issues.
+for a Driver State Detection (DSD) system. The model explores monitoring visual
+fatigue, reporting driver state, and identifying sensor or calibration issues.
 
 The requirements are a draft for stakeholder review, not an approved product
-baseline. They cover R&D, the Integration Team, the Financial Team, Suppliers,
-the Manufacturer, the Regulatory Body, and Management.
+baseline. They cover the Driver, OEM Integrator, Service Technician, R&D, the
+Integration Team, the Financial Team, Suppliers, the Manufacturer, the
+Regulatory Body, Management, and the related vehicle functions LKA, BTMS, PWA,
+regenerative braking, and OTA update management.
 
 ## Project files
 
@@ -21,7 +22,15 @@ the Manufacturer, the Regulatory Body, and Management.
 
 ## Export the requirements
 
-From the repository root in PowerShell, run:
+From the repository root in PowerShell, create the virtual environment and
+install the pinned dependency:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Then export the requirements:
 
 ```powershell
 .\venv\Scripts\strictdoc.exe export .
@@ -29,7 +38,8 @@ From the repository root in PowerShell, run:
 
 This exports the StrictDoc project to `output\html`. Open
 `output\html\index.html` to browse the generated documentation. The command
-expects StrictDoc to be installed in the repository's `venv` environment.
+uses the StrictDoc executable installed in the repository's `venv` environment;
+do not prefix it with `python`.
 
 ## Stakeholder review checklist
 
@@ -37,7 +47,9 @@ Before approving a requirements baseline, stakeholders should agree on:
 
 - Measurable fatigue-detection performance and false-alert limits.
 - Output latency, availability, and supported operating conditions.
-- The driver-state values, units, and invalid-data behavior in the interface.
+- The driver-state values, units, and unknown-state behavior in the interface.
+- The LKA, BTMS, PWA, regenerative-braking, and OTA interface assumptions and
+  safety boundaries.
 - Per-vehicle cost and lifecycle-cost targets.
 - Target markets and applicable safety and data-protection obligations.
 - Whether any approved diagnostic workflow may retain or export driver imagery.

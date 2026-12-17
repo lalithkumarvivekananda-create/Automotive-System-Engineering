@@ -1,0 +1,19 @@
+[DOCUMENT]
+MID: d44d01e5b80b429baeb112fce70ef997
+TITLE: Driver State Detection - Low-Level Requirements
+PREFIX: DSD-LLR
+OPTIONS:
+  ENABLE_MID: True
+
+[REQUIREMENT]
+MID: 36a85e42411246d1bca0bedc1bd579a9
+UID: DSD-LLR-001
+TITLE: Eye Monitoring
+STATEMENT: >>>
+The camera processing module shall monitor
+the visibility of the driver's eyes using
+the dashboard camera.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DSD-HLR-001

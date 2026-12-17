@@ -1,0 +1,35 @@
+[DOCUMENT]
+TITLE: Driver State Detection - High-Level Requirements
+PREFIX: DSD-HLR
+
+[REQUIREMENT]
+UID: DSD-HLR-001
+TITLE: Driver State Monitoring
+STATEMENT: >>>
+The system shall continuously monitor the
+driver's alertness and activation state.
+<<<
+
+[REQUIREMENT]
+UID: DSD-HLR-002
+TITLE: Driver State Classification
+STATEMENT: >>>
+The system shall classify the driver state
+as Awake, Drowsy, or Unresponsive.
+<<<
+
+[REQUIREMENT]
+UID: DSD-HLR-003
+TITLE: Driver Alert Generation
+STATEMENT: >>>
+The system shall generate an appropriate
+warning when driver drowsiness is detected.
+<<<
+
+[REQUIREMENT]
+UID: DSD-HLR-004
+TITLE: Hardware Fault Detection
+STATEMENT: >>>
+The system shall detect camera hardware
+faults and sensor visibility issues.
+<<<
